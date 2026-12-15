@@ -1,4 +1,4 @@
-package ds;
+package data_structure;
 
 /**
  * Hàng đợi vòng (Circular Queue) tự cài đặt bằng mảng vòng.

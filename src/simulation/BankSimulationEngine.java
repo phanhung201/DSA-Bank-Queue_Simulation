@@ -1,7 +1,7 @@
 package simulation;
 
-import ds.BinaryHeapPriorityQueue;
-import ds.CircularQueue;
+import data_structure.BinaryHeapPriorityQueue;
+import data_structure.CircularQueue;
 import model.QueueTicket;
 import model.Teller;
 

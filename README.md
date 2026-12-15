@@ -16,7 +16,7 @@ bank-queue-simulation/
 │   ├── sample_normal_day.csv          # Dữ liệu mẫu ngày thường
 │   └── sample_peak_day.csv            # Dữ liệu mẫu ngày cao điểm
 └── src/
-    ├── ds/                            # Cấu trúc dữ liệu tự cài đặt (KHÔNG dùng java.util Queue/PriorityQueue)
+    ├── data_structure/                # Cấu trúc dữ liệu tự cài đặt (KHÔNG dùng java.util Queue/PriorityQueue)
     │   ├── CircularQueue.java
     │   └── BinaryHeapPriorityQueue.java
     ├── model/                         # Mô hình nghiệp vụ (port & tinh gọn từ project OOP C# cũ)
@@ -42,9 +42,9 @@ bank-queue-simulation/
 
 ## Đặc tả chi tiết thuộc tính & phương thức từng file
 
-### 1. Thư mục `src/ds/` — Cấu trúc dữ liệu tự cài đặt
+### 1. Thư mục `src/data_structure/` — Cấu trúc dữ liệu tự cài đặt
 
-#### `CircularQueue<T>` (`src/ds/CircularQueue.java`)
+#### `CircularQueue<T>` (`src/data_structure/CircularQueue.java`)
 - **Thuộc tính**:
   - `private static final int DEFAULT_CAPACITY = 16;`
   - `private Object[] data;`
@@ -61,7 +61,7 @@ bank-queue-simulation/
   - `public void clear()`
   - `private void resize()` — tạo mảng mới kích thước gấp đôi và chép lại các phần tử theo đúng thứ tự từ `front`
 
-#### `BinaryHeapPriorityQueue<T extends Comparable<T>>` (`src/ds/BinaryHeapPriorityQueue.java`)
+#### `BinaryHeapPriorityQueue<T extends Comparable<T>>` (`src/data_structure/BinaryHeapPriorityQueue.java`)
 - **Thuộc tính**:
   - `private static final int DEFAULT_CAPACITY = 16;`
   - `private Object[] heap;` *(Min-Heap 0-indexed)*
@@ -272,7 +272,7 @@ ticketId,customerName,customerType,priorityLevel,transactionType,arrivalMinute,s
 
 ```bash
 # Biên dịch toàn bộ mã nguồn vào thư mục out/
-javac -encoding UTF-8 -d out src/ds/*.java src/model/*.java src/simulation/*.java src/benchmark/*.java src/ui/*.java
+javac -encoding UTF-8 -d out src/data_structure/*.java src/model/*.java src/simulation/*.java src/benchmark/*.java src/ui/*.java
 
 # Chạy chương trình chính
 java -cp out ui.ConsoleApp

@@ -1,4 +1,4 @@
-package ds;
+package data_structure;
 
 /**
  * Hàng đợi ưu tiên tự cài đặt bằng Min-Heap trên mảng 0-indexed.
