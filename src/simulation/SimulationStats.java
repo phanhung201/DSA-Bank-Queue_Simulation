@@ -4,18 +4,18 @@ package simulation;
  * Lưu trữ và hiển thị kết quả thống kê sau một lượt mô phỏng.
  */
 public class SimulationStats {
-    private final int numTellers;
-    private final int totalServed;
-    private final int priorityServed;
-    private final int normalServed;
-    private final double avgWaitTime;
-    private final double avgPriorityWaitTime;
-    private final double avgNormalWaitTime;
-    private final int maxWaitTime;
-    private final double[] avgQueueLengthByHour;
-    private final int[] maxQueueLengthByHour;
-    private final double[] tellerUtilization;
-    private final int actualEndMinute;
+    private final int numTellers;              // Số lượng quầy giao dịch được sử dụng trong lượt mô phỏng
+    private final int totalServed;             // Tổng số khách hàng đã được phục vụ
+    private final int priorityServed;          // Số lượng khách hàng ưu tiên đã được phục vụ
+    private final int normalServed;            // Số lượng khách hàng thường đã được phục vụ
+    private final double avgWaitTime;          // Thời gian chờ trung bình của tất cả khách hàng (phút)
+    private final double avgPriorityWaitTime;  // Thời gian chờ trung bình của nhóm khách hàng ưu tiên (phút)
+    private final double avgNormalWaitTime;    // Thời gian chờ trung bình của nhóm khách hàng thường (phút)
+    private final int maxWaitTime;             // Thời gian chờ lâu nhất của một khách hàng trong ngày (phút)
+    private final double[] avgQueueLengthByHour; // Mảng lưu độ dài hàng đợi trung bình theo từng khung giờ
+    private final int[] maxQueueLengthByHour;    // Mảng lưu độ dài hàng đợi cực đại theo từng khung giờ
+    private final double[] tellerUtilization;  // Mảng lưu hiệu suất (% thời gian bận) của từng quầy giao dịch
+    private final int actualEndMinute;         // Thời điểm thực tế (phút) phục vụ xong vị khách cuối cùng
 
     public SimulationStats(int numTellers, int totalServed, int priorityServed, int normalServed,
                            double avgWaitTime, double avgPriorityWaitTime, double avgNormalWaitTime,

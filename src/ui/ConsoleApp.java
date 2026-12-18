@@ -14,11 +14,11 @@ import java.util.Scanner;
  * Giao diện Console chính của chương trình Mô phỏng hàng đợi giao dịch ngân hàng.
  */
 public class ConsoleApp {
-    private final Scanner scanner;
-    private List<QueueTicket> currentTickets;
-    private final CustomerGenerator generator;
-    private final BankSimulationEngine engine;
-    private final TellerOptimizer optimizer;
+    private final Scanner scanner;              // Đối tượng đọc dữ liệu nhập từ bàn phím của người dùng
+    private List<QueueTicket> currentTickets;   // Danh sách vé khách hàng hiện đang nạp trong phiên làm việc
+    private final CustomerGenerator generator;  // Bộ sinh dữ liệu khách hàng ngẫu nhiên theo ngày
+    private final BankSimulationEngine engine;  // Bộ máy chạy mô phỏng hàng đợi ngân hàng
+    private final TellerOptimizer optimizer;    // Bộ tìm số quầy giao dịch tối ưu và so sánh các mức số quầy
 
     public ConsoleApp() {
         this.scanner = new Scanner(System.in);

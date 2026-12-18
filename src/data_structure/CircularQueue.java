@@ -5,16 +5,11 @@ package data_structure;
  * Độ phức tạp: enqueue O(1) amortized, dequeue O(1), peek O(1).
  */
 public class CircularQueue<T> {
-    private static final int DEFAULT_CAPACITY = 16;
 
-    private Object[] data;
-    private int front;
-    private int rear;
-    private int size;
-
-    public CircularQueue() {
-        this(DEFAULT_CAPACITY);
-    }
+    private Object[] data; // Mảng vòng lưu trữ các phần tử trong hàng đợi
+    private int front; // Chỉ số của phần tử đầu hàng đợi (vị trí sẽ dequeue)
+    private int next; // Chỉ số vị trí trống tiếp theo ở cuối hàng đợi (vị trí sẽ enqueue)
+    private int size; // Số lượng phần tử hiện có trong hàng đợi
 
     public CircularQueue(int initialCapacity) {
         if (initialCapacity <= 0) {
@@ -22,7 +17,7 @@ public class CircularQueue<T> {
         }
         this.data = new Object[initialCapacity];
         this.front = 0;
-        this.rear = 0;
+        this.next = 0;
         this.size = 0;
     }
 
@@ -53,7 +48,7 @@ public class CircularQueue<T> {
             data[i] = null;
         }
         front = 0;
-        rear = 0;
+        next = 0;
         size = 0;
     }
 

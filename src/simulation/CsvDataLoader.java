@@ -10,7 +10,7 @@ import java.util.List;
  * Đọc và ghi danh sách khách hàng từ file CSV để dùng cho dữ liệu mẫu và dữ liệu chấm bài.
  */
 public class CsvDataLoader {
-    private static final String HEADER = "ticketId,customerName,customerType,priorityLevel,transactionType,arrivalMinute,serviceDuration";
+    private static final String HEADER = "ticketId,customerName,customerType,priorityLevel,transactionType,arrivalMinute,serviceDuration"; // Dòng tiêu đề chuẩn của file CSV dữ liệu vé xếp hàng
 
     public static List<QueueTicket> loadFromCsv(String filePath) throws IOException {
         // TODO: Đọc từng dòng CSV (bỏ qua HEADER) và parse thành List<QueueTicket>

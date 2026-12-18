@@ -4,9 +4,9 @@ package benchmark;
  * Đo thực nghiệm hiệu năng các cấu trúc dữ liệu để đối chiếu với độ phức tạp lý thuyết trong báo cáo.
  */
 public class DsBenchmark {
-    private static final int[] TEST_SIZES = {1_000, 10_000, 50_000, 100_000};
-    private static final int WARMUP_RUNS = 2;
-    private static final int MEASURE_RUNS = 3;
+    private static final int[] TEST_SIZES = {1_000, 10_000, 50_000, 100_000}; // Các kích thước dữ liệu đầu vào dùng để đo hiệu năng thực nghiệm
+    private static final int WARMUP_RUNS = 2;  // Số lần chạy làm nóng JVM trước khi bắt đầu bấm giờ đo
+    private static final int MEASURE_RUNS = 3; // Số lần chạy đo chính thức để lấy thời gian trung bình
 
     public static void runAll() {
         benchmarkQueueComparison();

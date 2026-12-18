@@ -9,7 +9,7 @@ import java.util.List;
  * Tìm số quầy giao dịch ít nhất sao cho thời gian chờ trung bình dưới ngưỡng cho phép.
  */
 public class TellerOptimizer {
-    private final BankSimulationEngine engine;
+    private final BankSimulationEngine engine; // Bộ máy mô phỏng dùng để chạy thử nghiệm với nhiều mức số quầy khác nhau
 
     public TellerOptimizer(BankSimulationEngine engine) {
         this.engine = engine;

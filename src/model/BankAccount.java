@@ -8,13 +8,13 @@ import java.util.List;
  * Mô hình tài khoản ngân hàng (tinh gọn từ project OOP C# cũ).
  */
 public class BankAccount {
-    private long accountId;
-    private String customerName;
-    private CustomerType customerType;
-    private long balance;
-    private int serviceCount;
-    private boolean active;
-    private List<TransactionInvoice> invoices;
+    private long accountId;                  // Mã định danh duy nhất của tài khoản ngân hàng
+    private String customerName;             // Họ tên chủ tài khoản
+    private CustomerType customerType;       // Phân loại khách hàng (PERSONAL, VIP, COMPANY)
+    private long balance;                    // Số dư hiện tại của tài khoản
+    private int serviceCount;                // Số lượng dịch vụ đang sử dụng (Tiết kiệm, Vay, Đầu tư...)
+    private boolean active;                  // Trạng thái hoạt động của tài khoản (true = đang mở, false = bị khóa)
+    private List<TransactionInvoice> invoices; // Danh sách hóa đơn các giao dịch đã thực hiện
 
     public BankAccount(long accountId, String customerName, CustomerType customerType,
                        long balance, int serviceCount, boolean active) {

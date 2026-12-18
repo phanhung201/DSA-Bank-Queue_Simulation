@@ -49,7 +49,7 @@ bank-queue-simulation/
   - `private static final int DEFAULT_CAPACITY = 16;`
   - `private Object[] data;`
   - `private int front;` *(chỉ số phần tử đầu hàng)*
-  - `private int rear;` *(chỉ số vị trí trống tiếp theo ở cuối hàng)*
+  - `private int next;` *(chỉ số vị trí trống tiếp theo ở cuối hàng)*
   - `private int size;`
 - **Phương thức**:
   - `public CircularQueue()` / `public CircularQueue(int initialCapacity)`

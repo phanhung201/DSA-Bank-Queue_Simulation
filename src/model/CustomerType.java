@@ -8,8 +8,8 @@ public enum CustomerType {
     VIP(2, true),
     COMPANY(1, true);
 
-    private final int defaultPriorityLevel;
-    private final boolean priority;
+    private final int defaultPriorityLevel; // Mức độ ưu tiên mặc định (số càng nhỏ ưu tiên càng cao)
+    private final boolean priority;         // Cờ đánh dấu có thuộc nhóm khách hàng ưu tiên hay không
 
     CustomerType(int defaultPriorityLevel, boolean priority) {
         this.defaultPriorityLevel = defaultPriorityLevel;

@@ -5,10 +5,10 @@ package data_structure;
  * Độ phức tạp: insert O(log n), extractMin O(log n), peek O(1).
  */
 public class BinaryHeapPriorityQueue<T extends Comparable<T>> {
-    private static final int DEFAULT_CAPACITY = 16;
+    private static final int DEFAULT_CAPACITY = 16; // Sức chứa mặc định ban đầu của mảng Min-Heap
 
-    private Object[] heap;
-    private int size;
+    private Object[] heap; // Mảng 0-indexed lưu trữ cây nhị phân Min-Heap
+    private int size;      // Số lượng phần tử hiện có trong Heap
 
     public BinaryHeapPriorityQueue() {
         this(DEFAULT_CAPACITY);

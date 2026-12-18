@@ -14,8 +14,8 @@ public enum TransactionType {
     LOAN(10, 15),
     INVESTMENT(8, 14);
 
-    private final int minMinutes;
-    private final int maxMinutes;
+    private final int minMinutes; // Thời gian phục vụ tối thiểu cho loại giao dịch này (phút)
+    private final int maxMinutes; // Thời gian phục vụ tối đa cho loại giao dịch này (phút)
 
     TransactionType(int minMinutes, int maxMinutes) {
         this.minMinutes = minMinutes;

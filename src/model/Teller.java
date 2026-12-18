@@ -4,11 +4,11 @@ package model;
  * Quầy giao dịch ngân hàng.
  */
 public class Teller {
-    private final int tellerId;
-    private int busyUntilMinute;
-    private int servedCount;
-    private int totalBusyMinutes;
-    private QueueTicket currentTicket;
+    private final int tellerId;        // Mã số định danh của quầy giao dịch
+    private int busyUntilMinute;       // Thời điểm (phút) mà quầy sẽ phục vụ xong khách hiện tại và rảnh trở lại
+    private int servedCount;           // Tổng số lượt khách quầy đã phục vụ
+    private int totalBusyMinutes;      // Tổng số phút quầy đang trong trạng thái bận phục vụ
+    private QueueTicket currentTicket; // Vé khách hàng đang được quầy phục vụ hiện tại
 
     public Teller(int tellerId) {
         this.tellerId = tellerId;
