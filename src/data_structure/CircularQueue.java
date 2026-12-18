@@ -1,58 +1,72 @@
 package data_structure;
 
-/**
- * Hàng đợi vòng (Circular Queue) tự cài đặt bằng mảng vòng.
- * Độ phức tạp: enqueue O(1) amortized, dequeue O(1), peek O(1).
- */
 public class CircularQueue<T> {
 
-    private Object[] data; // Mảng vòng lưu trữ các phần tử trong hàng đợi
-    private int front; // Chỉ số của phần tử đầu hàng đợi (vị trí sẽ dequeue)
-    private int next; // Chỉ số vị trí trống tiếp theo ở cuối hàng đợi (vị trí sẽ enqueue)
-    private int size; // Số lượng phần tử hiện có trong hàng đợi
+    private Object[] data;
+    private int front;
+    private int next;
+    private int size;
 
-    public CircularQueue(int initialCapacity) {
-        if (initialCapacity <= 0) {
+    public CircularQueue(int inputCapacity) {
+        if (inputCapacity <= 0)
             throw new IllegalArgumentException("Capacity must be positive");
-        }
-        this.data = new Object[initialCapacity];
+
+        this.data = new Object[inputCapacity];
         this.front = 0;
         this.next = 0;
         this.size = 0;
     }
 
-    public void enqueue(T item) {
-        // TODO: Triển khai thêm phần tử vào cuối hàng đợi vòng, gọi resize() khi đầy
+    public void enqueue(T input) {
+        if (this.size == data.length)
+            resize();
+
+        data[this.next] = input;
+        this.next = (this.next + 1) % data.length;
+        this.size++;
     }
 
     public T dequeue() {
-        // TODO: Triển khai lấy và xóa phần tử tại front
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (this.size == 0)
+            return null;
+
+        Object result = data[this.front];
+        data[this.front] = null;
+
+        this.front = (this.front + 1) % data.length;
+        this.size -= 1;
+        return (T) result;
     }
 
     public T peek() {
-        // TODO: Triển khai xem phần tử tại front
-        throw new UnsupportedOperationException("Not implemented yet");
+        Object result = (this.size == 0) ? null : data[this.front];
+        return (T) result;
     }
 
     public boolean isEmpty() {
-        return size == 0;
+        return this.size == 0;
     }
 
     public int size() {
-        return size;
+        return this.size;
     }
 
     public void clear() {
-        for (int i = 0; i < data.length; i++) {
-            data[i] = null;
+        for (int index = 0; index < data.length; index++) {
+            data[index] = null;
         }
-        front = 0;
-        next = 0;
-        size = 0;
+        this.front = 0;
+        this.next = 0;
+        this.size = 0;
     }
 
     private void resize() {
-        // TODO: Nhân đôi kích thước mảng và chép lại phần tử theo thứ tự từ front
+        Object[] newData = new Object[data.length * 2];
+        for (int index = 0; index < size; index++)
+            newData[index] = data[(front + index) % data.length];
+
+        this.data = newData;
+        this.front = 0;
+        this.next = this.size;
     }
 }
