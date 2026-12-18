@@ -277,3 +277,23 @@ javac -encoding UTF-8 -d out src/data_structure/*.java src/model/*.java src/simu
 # Chạy chương trình chính
 java -cp out ui.ConsoleApp
 ```
+
+---
+
+## Quy trình làm việc với Git (Branching Rules)
+
+- **`dev` (nhánh phát triển)**: Mọi thay đổi sau khi code xong đều phải commit và push lên nhánh `dev`. Không commit trực tiếp lên `main` trong quá trình phát triển.
+- **`main` (nhánh ổn định)**: Chỉ merge từ `dev` sang `main` (hoặc tạo Pull Request `dev` → `main` trên GitHub) khi đã kiểm tra, biên dịch và xác nhận toàn bộ tính năng hoạt động ổn định.
+
+```bash
+# 1. Làm việc và đẩy code hàng ngày lên nhánh dev
+git checkout dev
+git add .
+git commit -m "Mô tả thay đổi"
+git push origin dev
+
+# 2. Khi mọi thứ đã ổn định, gộp dev vào main
+git checkout main
+git merge dev
+git push origin main
+```
