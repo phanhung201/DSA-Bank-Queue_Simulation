@@ -1,5 +1,9 @@
 package data_structure;
 
+/**
+ * Hàng đợi vòng (FIFO) tự cài đặt trên mảng, tự động mở rộng khi đầy.
+ * Độ phức tạp: enqueue O(1) (amortized), dequeue O(1), peek O(1), isEmpty/size O(1), clear O(n).
+ */
 public class CircularQueue<T> {
 
     private Object[] data;
@@ -7,6 +11,7 @@ public class CircularQueue<T> {
     private int next;
     private int size;
 
+    // Hàm khởi tạo với capacity là input
     public CircularQueue(int inputCapacity) {
         if (inputCapacity <= 0)
             throw new IllegalArgumentException("Capacity must be positive");
@@ -17,6 +22,7 @@ public class CircularQueue<T> {
         this.size = 0;
     }
 
+    // Chèn input vào vị trí cuối
     public void enqueue(T input) {
         if (this.size == data.length)
             resize();
@@ -26,6 +32,7 @@ public class CircularQueue<T> {
         this.size++;
     }
 
+    // Lấy và xóa data ở vị trí đầu của queue
     public T dequeue() {
         if (this.size == 0)
             return null;
@@ -38,6 +45,7 @@ public class CircularQueue<T> {
         return (T) result;
     }
 
+    // Trả về giá trị ở đầu queue
     public T peek() {
         Object result = (this.size == 0) ? null : data[this.front];
         return (T) result;
@@ -51,6 +59,7 @@ public class CircularQueue<T> {
         return this.size;
     }
 
+    // Xóa toàn bộ queue
     public void clear() {
         for (int index = 0; index < data.length; index++) {
             data[index] = null;
