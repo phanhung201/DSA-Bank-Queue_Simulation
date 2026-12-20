@@ -3,7 +3,8 @@ package model;
 import java.util.Random;
 
 /**
- * Các loại giao dịch ngân hàng và khoảng thời gian phục vụ tương ứng (tính bằng phút).
+ * Các loại giao dịch ngân hàng và khoảng thời gian phục vụ tương ứng (tính bằng
+ * phút).
  */
 public enum TransactionType {
     RECHARGE(2, 4),
@@ -14,8 +15,10 @@ public enum TransactionType {
     LOAN(10, 15),
     INVESTMENT(8, 14);
 
-    private final int minMinutes; // Thời gian phục vụ tối thiểu cho loại giao dịch này (phút)
-    private final int maxMinutes; // Thời gian phục vụ tối đa cho loại giao dịch này (phút)
+    private final int minMinutes;
+    // Thời gian phục vụ tối thiểu cho loại giao dịch này (phút)
+    private final int maxMinutes;
+    // Thời gian phục vụ tối đa cho loại giao dịch này (phút)
 
     TransactionType(int minMinutes, int maxMinutes) {
         this.minMinutes = minMinutes;

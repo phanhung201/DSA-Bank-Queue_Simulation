@@ -4,51 +4,59 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Mô hình tài khoản ngân hàng (tinh gọn từ project OOP C# cũ).
- */
 public class BankAccount {
-    private long accountId;                  // Mã định danh duy nhất của tài khoản ngân hàng
-    private String customerName;             // Họ tên chủ tài khoản
-    private CustomerType customerType;       // Phân loại khách hàng (PERSONAL, VIP, COMPANY)
-    private long balance;                    // Số dư hiện tại của tài khoản
-    private int serviceCount;                // Số lượng dịch vụ đang sử dụng (Tiết kiệm, Vay, Đầu tư...)
-    private boolean active;                  // Trạng thái hoạt động của tài khoản (true = đang mở, false = bị khóa)
+
+    private static long nextPersonalAccount = 110000;
+    private static long nextCompanyAccount = 220000;
+    private static long nextVipAccount = 330000;
+
+    private long accountId; // Mã định danh duy nhất của tài khoản ngân hàng
+    private String customerName; // Họ tên chủ tài khoản
+    private CustomerType customerType; // Phân loại khách hàng (PERSONAL, VIP, COMPANY)
+    private long balance; // Số dư hiện tại của tài khoản
+    private int serviceCount; // Số lượng dịch vụ đang sử dụng (Tiết kiệm, Vay, Đầu tư...)
+    private boolean active; // Trạng thái hoạt động của tài khoản (true = đang mở, false = bị khóa)
     private List<TransactionInvoice> invoices; // Danh sách hóa đơn các giao dịch đã thực hiện
 
-    public BankAccount(long accountId, String customerName, CustomerType customerType,
-                       long balance, int serviceCount, boolean active) {
-        this.accountId = accountId;
+    public BankAccount(String customerName, CustomerType customerType,
+            long balance, int serviceCount, boolean active) {
         this.customerName = customerName;
         this.customerType = customerType;
         this.balance = balance;
         this.serviceCount = serviceCount;
         this.active = active;
         this.invoices = new ArrayList<>();
+
+        if (this.customerType == CustomerType.PERSONAL)
+            this.accountId = ++nextPersonalAccount;
+        else if (this.customerType == CustomerType.COMPANY)
+            this.accountId = ++nextCompanyAccount;
+        else
+            this.accountId = ++nextVipAccount;
     }
 
     public long getAccountId() {
-        return accountId;
+        return this.accountId;
     }
 
     public String getCustomerName() {
-        return customerName;
+        return this.customerName;
     }
 
     public CustomerType getCustomerType() {
-        return customerType;
+        return this.customerType;
     }
 
     public long getBalance() {
-        return balance;
+        return this.balance;
     }
 
     public int getServiceCount() {
-        return serviceCount;
+        return this.serviceCount;
     }
 
     public boolean isActive() {
-        return active;
+        return this.active;
     }
 
     public List<TransactionInvoice> getInvoices() {
