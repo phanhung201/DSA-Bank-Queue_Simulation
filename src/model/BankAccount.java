@@ -14,17 +14,12 @@ public class BankAccount {
     private String customerName; // Họ tên chủ tài khoản
     private CustomerType customerType; // Phân loại khách hàng (PERSONAL, VIP, COMPANY)
     private long balance; // Số dư hiện tại của tài khoản
-    private int serviceCount; // Số lượng dịch vụ đang sử dụng (Tiết kiệm, Vay, Đầu tư...)
-    private boolean active; // Trạng thái hoạt động của tài khoản (true = đang mở, false = bị khóa)
     private List<TransactionInvoice> invoices; // Danh sách hóa đơn các giao dịch đã thực hiện
 
-    public BankAccount(String customerName, CustomerType customerType,
-            long balance, int serviceCount, boolean active) {
+    public BankAccount(String customerName, CustomerType customerType, long balance) {
         this.customerName = customerName;
         this.customerType = customerType;
         this.balance = balance;
-        this.serviceCount = serviceCount;
-        this.active = active;
         this.invoices = new ArrayList<>();
 
         if (this.customerType == CustomerType.PERSONAL)
@@ -51,20 +46,12 @@ public class BankAccount {
         return this.balance;
     }
 
-    public int getServiceCount() {
-        return this.serviceCount;
-    }
-
-    public boolean isActive() {
-        return this.active;
-    }
-
     public List<TransactionInvoice> getInvoices() {
         return Collections.unmodifiableList(invoices);
     }
 
     public boolean deposit(long amount) {
-        if (!active || amount <= 0) {
+        if (amount <= 0) {
             return false;
         }
         this.balance += amount;
@@ -72,7 +59,7 @@ public class BankAccount {
     }
 
     public boolean withdraw(long amount) {
-        if (!active || amount <= 0 || balance < amount) {
+        if (amount <= 0 || balance < amount) {
             return false;
         }
         this.balance -= amount;
@@ -83,9 +70,5 @@ public class BankAccount {
         if (invoice != null) {
             this.invoices.add(invoice);
         }
-    }
-
-    public boolean isPriorityCustomer() {
-        return customerType.isPriority() || serviceCount >= 2;
     }
 }

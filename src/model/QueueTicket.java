@@ -92,7 +92,7 @@ public class QueueTicket implements Comparable<QueueTicket> {
 
     @Override
     public int compareTo(QueueTicket other) {
-        // TODO: So sánh lần lượt: priorityLevel -> arrivalMinute -> ticketId
+        // So sánh lần lượt: priorityLevel -> arrivalMinute -> ticketId
         int cmp = Integer.compare(this.priorityLevel, other.priorityLevel);
         if (cmp != 0) {
             return cmp;
