@@ -268,6 +268,32 @@ ticketId,customerName,customerType,priorityLevel,transactionType,arrivalMinute,s
 
 ---
 
+## Phân biệt 2 cấu trúc dữ liệu & Hướng dẫn triển khai bộ test (cho team)
+
+Để cả nhóm dễ nắm logic khi code và chuẩn bị dữ liệu demo trên GitHub, luồng xử lý được chia rõ như sau:
+
+### 1. Quy tắc phân loại & điều phối tại quầy
+- **Khách thường (`PERSONAL`, `priorityLevel = 99`)** → Đưa vào **`CircularQueue`** (xử lý theo thứ tự đến trước phục vụ trước - FIFO).
+- **Khách ưu tiên (`COMPANY = 1`, `VIP = 2`)** → Đưa vào **`BinaryHeapPriorityQueue`** (Min-Heap tự sắp xếp theo `priorityLevel` → `arrivalMinute` → `ticketId`).
+- **Quy tắc gọi khách khi quầy rảnh**: Hệ thống **luôn kiểm tra và rút khách từ `BinaryHeapPriorityQueue` trước**. Chỉ khi hàng đợi ưu tiên rỗng, quầy mới gọi tiếp khách `PERSONAL` từ `CircularQueue`.
+
+### 2. Việc cần triển khai: Chuẩn bị 3 bộ dữ liệu test (`data/*.csv`)
+Team cần chuẩn bị và chạy đủ **3 kịch bản test** dưới đây để chứng minh đúng chức năng của từng cấu trúc dữ liệu:
+
+1. **Bộ test 1 — Chứng minh `CircularQueue`**
+   - **Dữ liệu cần tạo**: File CSV **chỉ chứa khách hàng tag `PERSONAL`**, cho các khách đến dồn dập trong thời gian ngắn.
+   - **Cách chạy**: Chạy với **`1` quầy** để hàng đợi tích tụ nhanh, kiểm tra được thao tác `enqueue`/`dequeue` đúng FIFO, con trỏ `front`/`next` xoay vòng và tự động `resize()`.
+2. **Bộ test 2 — Chứng minh `BinaryHeapPriorityQueue`**
+   - **Dữ liệu cần tạo**: File CSV **chỉ chứa khách hàng có độ ưu tiên (`VIP` và `COMPANY`)**, trong đó cố tình cho `VIP` đến trước và `COMPANY` đến sau.
+   - **Cách chạy**: Chạy với **`1` quầy** để quan sát rõ `siftUp` (`COMPANY` mức `1` vượt lên trên `VIP` mức `2`) và `siftDown` mỗi khi quầy rút khách ở gốc `heap[0]`.
+3. **Bộ test 3 — Kịch bản thực tế (Mix cả 2 loại)**
+   - **Dữ liệu cần tạo**: File CSV **trộn cả 3 tag `PERSONAL`, `VIP`, `COMPANY`** (tham khảo `data/sample_peak_day.csv`).
+   - **Cách chạy**: Cho phép **chọn số quầy `k`** (thử từ `k = 1, 2, 3...` hoặc dùng `TellerOptimizer`) để kiểm tra đồng thời cả 2 hàng đợi:
+     - Xác nhận khi cả 2 hàng đợi đều có khách, quầy luôn ưu tiên rút `BinaryHeapPriorityQueue` trước rồi mới tới `CircularQueue`.
+     - Dựa vào chỉ số chờ trung bình (`avgWaitTime < 10.0` phút) và hiệu suất quầy để xác định số quầy tối thiểu cần nâng cấp.
+
+---
+
 ## Hướng dẫn biên dịch và chạy (Java JDK 17+)
 
 ```bash
