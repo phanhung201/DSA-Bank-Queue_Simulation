@@ -294,6 +294,17 @@ Team cần chuẩn bị và chạy đủ **3 kịch bản test** dưới đây �
 
 ---
 
+## Phân công nhiệm vụ nhóm (4 thành viên)
+
+| Thành viên | File / Thư mục phụ trách | Nhiệm vụ chính |
+| :--- | :--- | :--- |
+| **Huân** | `src/simulation/BankSimulationEngine.java`, `src/simulation/SimulationStats.java` | Hoàn thiện bộ máy mô phỏng từng phút và in thống kê / bảng hàng đợi theo giờ |
+| **Hùng** | `src/simulation/CustomerGenerator.java`, `data/` | Hoàn thiện bộ sinh dữ liệu khách hàng ngẫu nhiên và chuẩn bị các file CSV test trong `data/` |
+| **Nhật** | `src/simulation/TellerOptimizer.java`, `src/ui/ConsoleApp.java` | Hoàn thiện toàn bộ các method trong 2 file (`findMinimumTellers`, `compareTellerCounts`, menu tương tác) |
+| **Hoàng** | `src/benchmark/DsBenchmark.java` | Hoàn thiện bài đo hiệu năng với các lượng test size khác nhau (`benchmarkQueueComparison`, `benchmarkPriorityQueueComparison`, `benchmarkSimulationScaling`) |
+
+---
+
 ## Hướng dẫn biên dịch và chạy (Java JDK 17+)
 
 ```bash
