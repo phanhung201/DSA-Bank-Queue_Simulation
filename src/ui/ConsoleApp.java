@@ -135,7 +135,7 @@ public class ConsoleApp {
     }
 
     private void handleLoadCsv() {
-        System.out.print("Nhập đường dẫn file CSV (vd: data/sample_normal_day.csv): ");
+        System.out.print("Nhập đường dẫn file CSV (vd: data/mixed_100.csv): ");
         String filePath = scanner.nextLine().trim();
         if (filePath.isEmpty()) {
             System.out.println("Đường dẫn file CSV không được để trống.");

@@ -12,6 +12,7 @@ package data_structure;
  */
 
 public class BinaryHeapPriorityQueue<T extends Comparable<T>> {
+    private static final int DEFAULT_CAPACITY = 16;
     private Object[] heap;
     private int size;
 
@@ -20,6 +21,10 @@ public class BinaryHeapPriorityQueue<T extends Comparable<T>> {
             throw new IllegalArgumentException("Capacity must be positive");
         this.heap = new Object[inputCapacity];
         this.size = 0;
+    }
+
+    public BinaryHeapPriorityQueue() {
+        this(DEFAULT_CAPACITY);
     }
 
     public void insert(T input) {

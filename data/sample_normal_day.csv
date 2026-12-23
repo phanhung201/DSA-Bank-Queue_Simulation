@@ -1,9 +1,0 @@
-ticketId,customerName,customerType,priorityLevel,transactionType,arrivalMinute,serviceDuration
-1,Nguyen Van An,PERSONAL,99,RECHARGE,3,3
-2,Tran Thi Binh,PERSONAL,99,WITHDRAW,12,4
-3,Cong Ty Minh Phat,COMPANY,1,PAY_TAX,15,9
-4,Le Hoang Cuong,VIP,2,SAVINGS,22,10
-5,Pham Thu Dung,PERSONAL,99,TRANSFER,35,5
-6,Ngo Quoc Huy,PERSONAL,99,RECHARGE,48,2
-7,Cong Ty Hoang Long,COMPANY,1,LOAN,60,12
-8,Vo Thi Mai,VIP,2,INVESTMENT,75,11
