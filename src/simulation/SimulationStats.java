@@ -49,10 +49,47 @@ public class SimulationStats {
     public int getActualEndMinute() { return actualEndMinute; }
 
     public void printSummary() {
-        // TODO: In thống kê tổng quan (số quầy, tổng khách, thời gian chờ TB/max, hiệu suất quầy)
+        int endHour = 8 + (actualEndMinute / 60);
+        int endMin = actualEndMinute % 60;
+
+        System.out.println("\n================ KẾT QUẢ MÔ PHỎNG ================");
+        System.out.printf("Số quầy giao dịch            : %d%n", numTellers);
+        System.out.printf("Tổng số khách đã phục vụ     : %d (Ưu tiên: %d | Thường: %d)%n",
+                totalServed, priorityServed, normalServed);
+        System.out.printf("Thời gian chờ TB (chung)     : %.2f phút%n", avgWaitTime);
+        System.out.printf("Thời gian chờ TB (ưu tiên)   : %.2f phút%n", avgPriorityWaitTime);
+        System.out.printf("Thời gian chờ TB (thường)    : %.2f phút%n", avgNormalWaitTime);
+        System.out.printf("Thời gian chờ lâu nhất       : %d phút%n", maxWaitTime);
+        System.out.printf("Kết thúc phục vụ thực tế     : phút %d (%02d:%02d)%n",
+                actualEndMinute, endHour, endMin);
+        System.out.println("Hiệu suất từng quầy giao dịch:");
+        if (tellerUtilization != null && tellerUtilization.length > 0) {
+            for (int i = 0; i < tellerUtilization.length; i++) {
+                System.out.printf("  - Quầy %d: %.2f%%%n", i + 1, tellerUtilization[i]);
+            }
+        } else {
+            System.out.println("  (Không có dữ liệu)");
+        }
+        System.out.println("==================================================");
     }
 
     public void printHourlyQueueTable() {
-        // TODO: In bảng độ dài hàng đợi trung bình và cực đại theo từng giờ
+        System.out.println("\n+---------------+------------------+------------------+");
+        System.out.println("| Khung giờ     | Hàng đợi TB      | Hàng đợi tối đa  |");
+        System.out.println("+---------------+------------------+------------------+");
+        if (avgQueueLengthByHour == null || avgQueueLengthByHour.length == 0) {
+            System.out.println("|            (Không có dữ liệu hàng đợi)            |");
+        } else {
+            for (int i = 0; i < avgQueueLengthByHour.length; i++) {
+                int startHour = 8 + i;
+                int endHour = startHour + 1;
+                int maxLen = (maxQueueLengthByHour != null && i < maxQueueLengthByHour.length)
+                        ? maxQueueLengthByHour[i]
+                        : 0;
+                System.out.printf("| %02d:00 - %02d:00 | %16.2f | %16d |%n",
+                        startHour, endHour, avgQueueLengthByHour[i], maxLen);
+            }
+        }
+        System.out.println("+---------------+------------------+------------------+");
     }
 }
