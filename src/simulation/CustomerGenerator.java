@@ -5,6 +5,7 @@ import model.QueueTicket;
 import model.TransactionType;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
@@ -23,17 +24,57 @@ public class CustomerGenerator {
     }
 
     public List<QueueTicket> generateDay(int totalCustomers, long seed) {
-        // TODO: Sinh danh sách QueueTicket ngẫu nhiên theo seed và sắp xếp theo arrivalMinute
-        return new ArrayList<>();
+        Random random = new Random(seed);
+        List<QueueTicket> tickets = new ArrayList<>(Math.max(0, totalCustomers));
+
+        for (int i = 1; i <= totalCustomers; i++) {
+            CustomerType customerType = randomCustomerType(random);
+            TransactionType transactionType = randomTransactionType(random);
+            int arrivalMinute = randomArrivalMinute(random);
+            int serviceDuration = transactionType.randomDuration(random);
+            String customerName = (customerType == CustomerType.COMPANY ? "Cong Ty " : "Khach Hang ") + i;
+
+            tickets.add(new QueueTicket(
+                    i,
+                    customerName,
+                    null,
+                    customerType,
+                    customerType.getDefaultPriorityLevel(),
+                    transactionType,
+                    arrivalMinute,
+                    serviceDuration
+            ));
+        }
+
+        tickets.sort(Comparator.comparingInt(QueueTicket::getArrivalMinute)
+                .thenComparingInt(QueueTicket::getTicketId));
+        return tickets;
     }
 
     private int randomArrivalMinute(Random random) {
-        // TODO: Sinh phút đến (có thể tăng mật độ ở khung giờ cao điểm)
-        return openMinute + random.nextInt(Math.max(1, closeMinute - openMinute));
+        int span = Math.max(1, closeMinute - openMinute);
+        // 60% xác suất rơi vào khung giờ cao điểm (09:00-11:00 hoặc 13:30-15:30) nếu đủ khoảng thời gian
+        if (span >= 180 && random.nextDouble() < 0.6) {
+            int morningStart = openMinute + 60;
+            int morningEnd = Math.min(closeMinute, openMinute + 180);
+            int afternoonStart = openMinute + 330;
+            int afternoonEnd = Math.min(closeMinute, openMinute + 450);
+
+            if (afternoonStart < afternoonEnd && random.nextBoolean()) {
+                return afternoonStart + random.nextInt(afternoonEnd - afternoonStart);
+            }
+            if (morningStart < morningEnd) {
+                return morningStart + random.nextInt(morningEnd - morningStart);
+            }
+        }
+        return openMinute + random.nextInt(span);
     }
 
     private CustomerType randomCustomerType(Random random) {
-        // TODO: Sinh loại khách hàng theo priorityRatio
+        if (random.nextDouble() < priorityRatio) {
+            // Trong nhóm ưu tiên: 60% VIP, 40% COMPANY
+            return random.nextDouble() < 0.6 ? CustomerType.VIP : CustomerType.COMPANY;
+        }
         return CustomerType.PERSONAL;
     }
 
