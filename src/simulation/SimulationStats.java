@@ -52,33 +52,33 @@ public class SimulationStats {
         int endHour = 8 + (actualEndMinute / 60);
         int endMin = actualEndMinute % 60;
 
-        System.out.println("\n================ KẾT QUẢ MÔ PHỎNG ================");
-        System.out.printf("Số quầy giao dịch            : %d%n", numTellers);
-        System.out.printf("Tổng số khách đã phục vụ     : %d (Ưu tiên: %d | Thường: %d)%n",
+        System.out.println("\n================ KET QUA MO PHONG ================");
+        System.out.printf("So quay giao dich            : %d%n", numTellers);
+        System.out.printf("Tong so khach da phuc vu     : %d (Uu tien: %d | Thuong: %d)%n",
                 totalServed, priorityServed, normalServed);
-        System.out.printf("Thời gian chờ TB (chung)     : %.2f phút%n", avgWaitTime);
-        System.out.printf("Thời gian chờ TB (ưu tiên)   : %.2f phút%n", avgPriorityWaitTime);
-        System.out.printf("Thời gian chờ TB (thường)    : %.2f phút%n", avgNormalWaitTime);
-        System.out.printf("Thời gian chờ lâu nhất       : %d phút%n", maxWaitTime);
-        System.out.printf("Kết thúc phục vụ thực tế     : phút %d (%02d:%02d)%n",
+        System.out.printf("Thoi gian cho TB (chung)     : %.2f phut%n", avgWaitTime);
+        System.out.printf("Thoi gian cho TB (uu tien)   : %.2f phut%n", avgPriorityWaitTime);
+        System.out.printf("Thoi gian cho TB (thuong)    : %.2f phut%n", avgNormalWaitTime);
+        System.out.printf("Thoi gian cho lau nhat       : %d phut%n", maxWaitTime);
+        System.out.printf("Ket thuc phuc vu thuc te     : phut %d (%02d:%02d)%n",
                 actualEndMinute, endHour, endMin);
-        System.out.println("Hiệu suất từng quầy giao dịch:");
+        System.out.println("Hieu suat tung quay giao dich:");
         if (tellerUtilization != null && tellerUtilization.length > 0) {
             for (int i = 0; i < tellerUtilization.length; i++) {
-                System.out.printf("  - Quầy %d: %.2f%%%n", i + 1, tellerUtilization[i]);
+                System.out.printf("  - Quay %d: %.2f%%%n", i + 1, tellerUtilization[i]);
             }
         } else {
-            System.out.println("  (Không có dữ liệu)");
+            System.out.println("  (Khong co du lieu)");
         }
         System.out.println("==================================================");
     }
 
     public void printHourlyQueueTable() {
         System.out.println("\n+---------------+------------------+------------------+");
-        System.out.println("| Khung giờ     | Hàng đợi TB      | Hàng đợi tối đa  |");
+        System.out.println("| Khung gio     | Hang doi TB      | Hang doi toi da  |");
         System.out.println("+---------------+------------------+------------------+");
         if (avgQueueLengthByHour == null || avgQueueLengthByHour.length == 0) {
-            System.out.println("|            (Không có dữ liệu hàng đợi)            |");
+            System.out.println("|            (Khong co du lieu hang doi)            |");
         } else {
             for (int i = 0; i < avgQueueLengthByHour.length; i++) {
                 int startHour = 8 + i;

@@ -17,10 +17,10 @@ public class BankSimulationEngine {
 
     public SimulationStats run(List<QueueTicket> incomingTickets, int numTellers, int closingMinute) {
         if (numTellers <= 0) {
-            throw new IllegalArgumentException("Số quầy giao dịch phải lớn hơn 0.");
+            throw new IllegalArgumentException("So quay giao dich phai lon hon 0.");
         }
         if (closingMinute <= 0) {
-            throw new IllegalArgumentException("Thời điểm đóng cửa phải lớn hơn 0.");
+            throw new IllegalArgumentException("Thoi diem dong cua phai lon hon 0.");
         }
 
         List<QueueTicket> tickets = (incomingTickets == null) ? new ArrayList<>() : cloneAndSort(incomingTickets);

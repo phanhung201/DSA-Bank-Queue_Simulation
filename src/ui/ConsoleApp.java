@@ -63,39 +63,39 @@ public class ConsoleApp {
                     handleRunBenchmark();
                     break;
                 case "0":
-                    System.out.println("Đã thoát chương trình.");
+                    System.out.println("Da thoat chuong trinh.");
                     return;
                 default:
-                    System.out.println("Lựa chọn không hợp lệ.");
+                    System.out.println("Lua chon khong hop le.");
             }
         }
     }
 
     private void printMenu() {
-        System.out.println("\n=== MÔ PHỎNG HÀNG ĐỢI GIAO DỊCH NGÂN HÀNG ===");
-        System.out.println("1. Sinh dữ liệu ngày làm việc ngẫu nhiên");
-        System.out.println("2. Đọc dữ liệu khách hàng từ file CSV");
-        System.out.println("3. Chạy mô phỏng với số quầy k tùy chọn");
-        System.out.println("4. Tìm số quầy ít nhất (chờ TB < 10 phút)");
-        System.out.println("5. Chạy benchmark đo thực nghiệm CTDL");
-        System.out.println("0. Thoát");
-        System.out.print("Lựa chọn: ");
+        System.out.println("\n=== MO PHONG HANG DOI GIAO DICH NGAN HANG ===");
+        System.out.println("1. Sinh du lieu ngay lam viec ngau nhien");
+        System.out.println("2. Doc du lieu khach hang tu file CSV");
+        System.out.println("3. Chay mo phong voi so quay k tuy chon");
+        System.out.println("4. Tim so quay it nhat (cho TB < 10 phut)");
+        System.out.println("5. Chay benchmark do thuc nghiem CTDL");
+        System.out.println("0. Thoat");
+        System.out.print("Lua chon: ");
     }
 
     private void handleGenerateData() {
-        int totalCustomers = readPositiveInt("Nhập số lượng khách hàng trong ngày: ");
+        int totalCustomers = readPositiveInt("Nhap so luong khach hang trong ngay: ");
         long defaultSeed = System.currentTimeMillis();
-        long seed = readLongWithDefault("Nhập seed (Enter để dùng ngẫu nhiên): ", defaultSeed);
+        long seed = readLongWithDefault("Nhap seed (Enter de dung ngau nhien): ", defaultSeed);
 
         double priorityRatio;
         while (true) {
             priorityRatio = readDoubleWithDefault(
-                    "Nhập tỉ lệ khách ưu tiên [0.0 - 1.0] (Enter để dùng 0.25): ",
+                    "Nhap ti le khach uu tien [0.0 - 1.0] (Enter de dung 0.25): ",
                     DEFAULT_PRIORITY_RATIO);
             if (priorityRatio >= 0.0 && priorityRatio <= 1.0) {
                 break;
             }
-            System.out.println("Tỉ lệ ưu tiên phải nằm trong khoảng [0.0, 1.0].");
+            System.out.println("Ti le uu tien phai nam trong khoang [0.0, 1.0].");
         }
 
         CustomerGenerator activeGenerator = (Double.compare(priorityRatio, DEFAULT_PRIORITY_RATIO) == 0)
@@ -108,52 +108,52 @@ public class ConsoleApp {
                 generated = new ArrayList<>();
             }
             this.currentTickets = generated;
-            System.out.printf("Đã sinh %d khách hàng (seed=%d, tỉ lệ ưu tiên=%.2f).%n",
+            System.out.printf("Da sinh %d khach hang (seed=%d, ti le uu tien=%.2f).%n",
                     currentTickets.size(), seed, priorityRatio);
             if (currentTickets.isEmpty()) {
-                System.out.println("Lưu ý: Danh sách khách hàng đang rỗng (kiểm tra CustomerGenerator.generateDay).");
+                System.out.println("Luu y: Danh sach khach hang dang rong (kiem tra CustomerGenerator.generateDay).");
                 return;
             }
             printTicketBreakdownAndWarnings(currentTickets);
         } catch (UnsupportedOperationException | IllegalArgumentException e) {
-            System.out.println("Không thể sinh dữ liệu: " + e.getMessage());
+            System.out.println("Khong the sinh du lieu: " + e.getMessage());
             return;
         }
 
-        System.out.print("Bạn có muốn lưu dữ liệu ra file CSV không? (y/n): ");
+        System.out.print("Ban co muon luu du lieu ra file CSV khong? (y/n): ");
         String saveChoice = scanner.nextLine().trim().toLowerCase();
         if (saveChoice.equals("y") || saveChoice.equals("yes")) {
-            System.out.print("Nhập đường dẫn file CSV muốn lưu (vd: data/generated_day.csv): ");
+            System.out.print("Nhap duong dan file CSV muon luu (vd: data/generated_day.csv): ");
             String filePath = scanner.nextLine().trim();
             try {
                 CsvDataLoader.saveToCsv(currentTickets, filePath);
-                System.out.println("Đã lưu dữ liệu thành công vào file: " + filePath);
+                System.out.println("Da luu du lieu thanh cong vao file: " + filePath);
             } catch (IOException | IllegalArgumentException e) {
-                System.out.println("Lỗi khi lưu file CSV: " + e.getMessage());
+                System.out.println("Loi khi luu file CSV: " + e.getMessage());
             }
         }
     }
 
     private void handleLoadCsv() {
-        System.out.print("Nhập đường dẫn file CSV (vd: data/mixed_100.csv): ");
+        System.out.print("Nhap duong dan file CSV (vd: data/mixed_100.csv): ");
         String filePath = scanner.nextLine().trim();
         if (filePath.isEmpty()) {
-            System.out.println("Đường dẫn file CSV không được để trống.");
+            System.out.println("Duong dan file CSV khong duoc de trong.");
             return;
         }
 
         try {
             List<QueueTicket> loaded = CsvDataLoader.loadFromCsv(filePath);
             this.currentTickets = loaded;
-            System.out.printf("Đã đọc thành công %d khách hàng từ file: %s%n",
+            System.out.printf("Da doc thanh cong %d khach hang tu file: %s%n",
                     loaded.size(), filePath);
             if (loaded.isEmpty()) {
-                System.out.println("Cảnh báo: File CSV không có bản ghi khách hàng nào.");
+                System.out.println("Canh bao: File CSV khong co ban ghi khach hang nao.");
             } else {
                 printTicketBreakdownAndWarnings(loaded);
             }
         } catch (IOException | IllegalArgumentException e) {
-            System.out.println("Không thể đọc file CSV: " + e.getMessage());
+            System.out.println("Khong the doc file CSV: " + e.getMessage());
         }
     }
 
@@ -162,14 +162,14 @@ public class ConsoleApp {
             return;
         }
 
-        int numTellers = readPositiveInt("Nhập số quầy giao dịch k: ");
+        int numTellers = readPositiveInt("Nhap so quay giao dich k: ");
         try {
             SimulationStats stats = engine.run(currentTickets, numTellers, DEFAULT_CLOSING_MINUTE);
-            System.out.println("\n--- KẾT QUẢ MÔ PHỎNG VỚI " + numTellers + " QUẦY ---");
+            System.out.println("\n--- KET QUA MO PHONG VOI " + numTellers + " QUAY ---");
             stats.printSummary();
             stats.printHourlyQueueTable();
         } catch (UnsupportedOperationException | IllegalArgumentException | IllegalStateException e) {
-            System.out.println("Không thể chạy mô phỏng: " + e.getMessage());
+            System.out.println("Khong the chay mo phong: " + e.getMessage());
         }
     }
 
@@ -181,7 +181,7 @@ public class ConsoleApp {
         try {
             SimulationStats optimal = optimizer.findMinimumTellers(
                     currentTickets, DEFAULT_MAX_AVG_WAIT, DEFAULT_CLOSING_MINUTE);
-            System.out.printf("%nSố quầy tối thiểu để chờ TB < %.1f phút: %d quầy (chờ TB: %.2f phút)%n",
+            System.out.printf("%nSo quay toi thieu de cho TB < %.1f phut: %d quay (cho TB: %.2f phut)%n",
                     DEFAULT_MAX_AVG_WAIT, optimal.getNumTellers(), optimal.getAvgWaitTime());
             optimal.printSummary();
 
@@ -190,12 +190,12 @@ public class ConsoleApp {
             List<SimulationStats> comparison = optimizer.compareTellerCounts(
                     currentTickets, minK, maxK, DEFAULT_CLOSING_MINUTE);
 
-            System.out.println("\n=== BẢNG SO SÁNH CÁC MỨC SỐ QUẦY ===");
+            System.out.println("\n=== BANG SO SANH CAC MUC SO QUAY ===");
             System.out.printf("%-6s | %-8s | %-10s | %-11s | %-11s | %-9s | %-12s | %-10s | %-8s%n",
-                    "Quầy", "Tổng KH", "Chờ TB", "Ưu tiên TB", "Thường TB", "Chờ Max", "Hiệu suất TB", "Kết thúc", "Ghi chú");
+                    "Quay", "Tong KH", "Cho TB", "Uu tien TB", "Thuong TB", "Cho Max", "Hieu suat TB", "Ket thuc", "Ghi chu");
             System.out.println("-------------------------------------------------------------------------------------------------------------");
             for (SimulationStats s : comparison) {
-                String note = (s.getNumTellers() == optimal.getNumTellers()) ? "Tối ưu" : "";
+                String note = (s.getNumTellers() == optimal.getNumTellers()) ? "Toi uu" : "";
                 System.out.printf("%-6d | %-8d | %-10.2f | %-11.2f | %-11.2f | %-9d | %-11.2f%% | %-10d | %-8s%n",
                         s.getNumTellers(),
                         s.getTotalServed(),
@@ -208,22 +208,22 @@ public class ConsoleApp {
                         note);
             }
         } catch (UnsupportedOperationException | IllegalArgumentException | IllegalStateException e) {
-            System.out.println("Không thể tìm số quầy tối ưu: " + e.getMessage());
+            System.out.println("Khong the tim so quay toi uu: " + e.getMessage());
         }
     }
 
     private void handleRunBenchmark() {
-        System.out.println("\n=== BENCHMARK ĐO THỰC NGHIỆM CTDL ===");
+        System.out.println("\n=== BENCHMARK DO THUC NGHIEM CTDL ===");
         try {
             DsBenchmark.runAll();
         } catch (RuntimeException e) {
-            System.out.println("Không thể chạy benchmark: " + e.getMessage());
+            System.out.println("Khong the chay benchmark: " + e.getMessage());
         }
     }
 
     private boolean hasLoadedTickets() {
         if (currentTickets == null || currentTickets.isEmpty()) {
-            System.out.println("Chưa có dữ liệu khách hàng. Vui lòng sinh dữ liệu (1) hoặc đọc từ file CSV (2) trước.");
+            System.out.println("Chua co du lieu khach hang. Vui long sinh du lieu (1) hoac doc tu file CSV (2) truoc.");
             return false;
         }
         return true;
@@ -238,9 +238,9 @@ public class ConsoleApp {
                 if (value > 0) {
                     return value;
                 }
-                System.out.println("Giá trị phải lớn hơn 0.");
+                System.out.println("Gia tri phai lon hon 0.");
             } catch (NumberFormatException e) {
-                System.out.println("Giá trị không hợp lệ. Vui lòng nhập số nguyên dương.");
+                System.out.println("Gia tri khong hop le. Vui long nhap so nguyen duong.");
             }
         }
     }
@@ -255,7 +255,7 @@ public class ConsoleApp {
             try {
                 return Long.parseLong(line);
             } catch (NumberFormatException e) {
-                System.out.println("Giá trị không hợp lệ. Vui lòng nhập số nguyên.");
+                System.out.println("Gia tri khong hop le. Vui long nhap so nguyen.");
             }
         }
     }
@@ -270,7 +270,7 @@ public class ConsoleApp {
             try {
                 return Double.parseDouble(line);
             } catch (NumberFormatException e) {
-                System.out.println("Giá trị không hợp lệ. Vui lòng nhập số thực (vd: 0.25).");
+                System.out.println("Gia tri khong hop le. Vui long nhap so thuc (vd: 0.25).");
             }
         }
     }
@@ -316,26 +316,26 @@ public class ConsoleApp {
         }
 
         int priorityTotal = vipCount + companyCount;
-        System.out.printf("Phân loại khách: PERSONAL=%d (hàng đợi thường), ưu tiên=%d [VIP(mức %d)=%d, COMPANY(mức %d)=%d]%n",
+        System.out.printf("Phan loai khach: PERSONAL=%d (hang doi thuong), uu tien=%d [VIP(muc %d)=%d, COMPANY(muc %d)=%d]%n",
                 personalCount,
                 priorityTotal,
                 CustomerType.VIP.getDefaultPriorityLevel(), vipCount,
                 CustomerType.COMPANY.getDefaultPriorityLevel(), companyCount);
 
         if (priorityMismatchCount > 0) {
-            System.out.printf("Cảnh báo: Có %d vé có priorityLevel khác với mức mặc định của customerType.%n",
+            System.out.printf("Canh bao: Co %d ve co priorityLevel khac voi muc mac dinh cua customerType.%n",
                     priorityMismatchCount);
         }
         if (durationOutOfRangeCount > 0) {
-            System.out.printf("Cảnh báo: Có %d vé có serviceDuration nằm ngoài khoảng [minMinutes, maxMinutes] của TransactionType.%n",
+            System.out.printf("Canh bao: Co %d ve co serviceDuration nam ngoai khoang [minMinutes, maxMinutes] cua TransactionType.%n",
                     durationOutOfRangeCount);
         }
         if (invalidTimeCount > 0) {
-            System.out.printf("Cảnh báo: Có %d vé có arrivalMinute < 0 hoặc serviceDuration <= 0.%n",
+            System.out.printf("Canh bao: Co %d ve co arrivalMinute < 0 hoac serviceDuration <= 0.%n",
                     invalidTimeCount);
         }
         if (accountTypeMismatchCount > 0) {
-            System.out.printf("Cảnh báo: Có %d vé có customerType khác với loại của BankAccount liên kết.%n",
+            System.out.printf("Canh bao: Co %d ve co customerType khac voi loai cua BankAccount lien ket.%n",
                     accountTypeMismatchCount);
         }
     }

@@ -13,7 +13,7 @@ public class TellerOptimizer {
 
     public TellerOptimizer(BankSimulationEngine engine) {
         if (engine == null) {
-            throw new IllegalArgumentException("BankSimulationEngine không được null");
+            throw new IllegalArgumentException("BankSimulationEngine khong duoc null");
         }
         this.engine = engine;
     }
@@ -21,7 +21,7 @@ public class TellerOptimizer {
     public SimulationStats findMinimumTellers(List<QueueTicket> tickets, double maxAvgWaitMinutes, int closingMinute) {
         validateTickets(tickets);
         if (maxAvgWaitMinutes <= 0) {
-            throw new IllegalArgumentException("Ngưỡng thời gian chờ trung bình phải lớn hơn 0");
+            throw new IllegalArgumentException("Nguong thoi gian cho trung binh phai lon hon 0");
         }
 
         // Tìm tuyến tính từ k = 1 đến số lượng khách để đảm bảo luôn tìm đúng k nhỏ nhất.
@@ -42,10 +42,10 @@ public class TellerOptimizer {
     public List<SimulationStats> compareTellerCounts(List<QueueTicket> tickets, int minK, int maxK, int closingMinute) {
         validateTickets(tickets);
         if (minK <= 0) {
-            throw new IllegalArgumentException("Số quầy tối thiểu (minK) phải lớn hơn 0");
+            throw new IllegalArgumentException("So quay toi thieu (minK) phai lon hon 0");
         }
         if (maxK < minK) {
-            throw new IllegalArgumentException("Số quầy tối đa (maxK) phải lớn hơn hoặc bằng minK");
+            throw new IllegalArgumentException("So quay toi da (maxK) phai lon hon hoac bang minK");
         }
 
         List<SimulationStats> results = new ArrayList<>();
@@ -58,28 +58,28 @@ public class TellerOptimizer {
     private SimulationStats runSimulation(List<QueueTicket> tickets, int numTellers, int closingMinute) {
         SimulationStats stats = engine.run(tickets, numTellers, closingMinute);
         if (stats == null) {
-            throw new IllegalStateException("Kết quả mô phỏng từ BankSimulationEngine trả về null");
+            throw new IllegalStateException("Ket qua mo phong tu BankSimulationEngine tra ve null");
         }
         return stats;
     }
 
     private void validateTickets(List<QueueTicket> tickets) {
         if (tickets == null || tickets.isEmpty()) {
-            throw new IllegalArgumentException("Danh sách khách hàng không được rỗng");
+            throw new IllegalArgumentException("Danh sach khach hang khong duoc rong");
         }
         for (int i = 0; i < tickets.size(); i++) {
             QueueTicket ticket = tickets.get(i);
             if (ticket == null) {
-                throw new IllegalArgumentException("Vé khách hàng tại vị trí " + i + " bị null");
+                throw new IllegalArgumentException("Ve khach hang tai vi tri " + i + " bi null");
             }
             if (ticket.getCustomerType() == null) {
-                throw new IllegalArgumentException("Vé #" + ticket.getTicketId() + " thiếu customerType");
+                throw new IllegalArgumentException("Ve #" + ticket.getTicketId() + " thieu customerType");
             }
             if (ticket.getArrivalMinute() < 0) {
-                throw new IllegalArgumentException("Vé #" + ticket.getTicketId() + " có arrivalMinute âm: " + ticket.getArrivalMinute());
+                throw new IllegalArgumentException("Ve #" + ticket.getTicketId() + " co arrivalMinute am: " + ticket.getArrivalMinute());
             }
             if (ticket.getServiceDuration() <= 0) {
-                throw new IllegalArgumentException("Vé #" + ticket.getTicketId() + " có serviceDuration không hợp lệ: " + ticket.getServiceDuration());
+                throw new IllegalArgumentException("Ve #" + ticket.getTicketId() + " co serviceDuration khong hop le: " + ticket.getServiceDuration());
             }
         }
     }

@@ -22,7 +22,7 @@ public class CsvDataLoader {
 
     public static List<QueueTicket> loadFromCsv(String filePath) throws IOException {
         if (filePath == null || filePath.trim().isEmpty()) {
-            throw new IllegalArgumentException("Đường dẫn file CSV không được rỗng");
+            throw new IllegalArgumentException("Duong dan file CSV khong duoc rong");
         }
 
         List<QueueTicket> tickets = new ArrayList<>();
@@ -49,7 +49,7 @@ public class CsvDataLoader {
 
                 String[] parts = trimmed.split(",", -1);
                 if (parts.length < 7) {
-                    throw new IllegalArgumentException("Dòng " + lineNumber + " không đủ 7 cột CSV: " + line);
+                    throw new IllegalArgumentException("Dong " + lineNumber + " khong du 7 cot CSV: " + line);
                 }
 
                 int ticketId = Integer.parseInt(parts[0].trim());
@@ -70,7 +70,7 @@ public class CsvDataLoader {
 
     public static void saveToCsv(List<QueueTicket> tickets, String filePath) throws IOException {
         if (filePath == null || filePath.trim().isEmpty()) {
-            throw new IllegalArgumentException("Đường dẫn file CSV không được rỗng");
+            throw new IllegalArgumentException("Duong dan file CSV khong duoc rong");
         }
 
         Path path = Paths.get(filePath);

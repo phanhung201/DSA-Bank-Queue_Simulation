@@ -40,8 +40,8 @@ public class DsBenchmark {
 
     public static void runAll() {
         System.out.println("==============================================================================================");
-        System.out.println("  BENCHMARK ĐO THỰC NGHIỆM CẤU TRÚC DỮ LIỆU & MÔ PHỎNG HÀNG ĐỢI NGÂN HÀNG");
-        System.out.printf("  Cấu hình: warmup=%d lần, measure=%d lần (lấy TB), initialCapacity=%d, seed=%d%n",
+        System.out.println("  BENCHMARK DO THUC NGHIEM CAU TRUC DU LIEU & MO PHONG HANG DOI NGAN HANG");
+        System.out.printf("  Cau hinh: warmup=%d lan, measure=%d lan (lay TB), initialCapacity=%d, seed=%d%n",
                 WARMUP_RUNS, MEASURE_RUNS, INITIAL_CAPACITY, RANDOM_SEED);
         System.out.println("==============================================================================================");
 
@@ -56,14 +56,14 @@ public class DsBenchmark {
      */
     public static void benchmarkQueueComparison() {
         printSectionHeader(
-                "1. SO SÁNH FIFO QUEUE: CircularQueue O(1) vs ArrayList.remove(0) O(n)",
-                "Thao tác mỗi lượt: enqueue/add n vé -> dequeue/remove(0) đến khi rỗng (cùng initialCapacity = " + INITIAL_CAPACITY + ")"
+                "1. SO SANH FIFO QUEUE: CircularQueue O(1) vs ArrayList.remove(0) O(n)",
+                "Thao tac moi luot: enqueue/add n ve -> dequeue/remove(0) den khi rong (cung initialCapacity = " + INITIAL_CAPACITY + ")"
         );
         System.out.printf("%-10s | %11s | %11s | %11s | %11s | %11s | %11s | %9s | %7s%n",
                 "n",
                 "CQ Enq(ms)", "CQ Deq(ms)", "CQ Sum(ms)",
                 "AL Add(ms)", "AL Rm0(ms)", "AL Sum(ms)",
-                "Tăng tốc", "Khớp");
+                "Tang toc", "Khop");
         System.out.println("-----------+-------------+-------------+-------------+-------------+-------------+-------------+-----------+--------");
 
         for (int size : TEST_SIZES) {
@@ -109,7 +109,7 @@ public class DsBenchmark {
                     cqEnqMs, cqDeqMs, cqTotalMs,
                     alAddMs, alRemMs, alTotalMs,
                     formatSpeedup(alTotalMs, cqTotalMs),
-                    orderMatched ? "OK" : "LỆCH");
+                    orderMatched ? "OK" : "LECH");
         }
     }
 
@@ -119,14 +119,14 @@ public class DsBenchmark {
      */
     public static void benchmarkPriorityQueueComparison() {
         printSectionHeader(
-                "2. SO SÁNH PRIORITY QUEUE: BinaryHeapPriorityQueue O(log n) vs Mảng thường O(n)",
-                "Thao tác mỗi lượt: insert n QueueTicket (trộn COMPANY/VIP/PERSONAL) -> extractMin đến khi rỗng"
+                "2. SO SANH PRIORITY QUEUE: BinaryHeapPriorityQueue O(log n) vs Mang thuong O(n)",
+                "Thao tac moi luot: insert n QueueTicket (tron COMPANY/VIP/PERSONAL) -> extractMin den khi rong"
         );
         System.out.printf("%-10s | %11s | %11s | %11s | %11s | %11s | %11s | %9s | %7s%n",
                 "n",
                 "HP Ins(ms)", "HP Ext(ms)", "HP Sum(ms)",
                 "AR Ins(ms)", "AR Ext(ms)", "AR Sum(ms)",
-                "Tăng tốc", "Khớp");
+                "Tang toc", "Khop");
         System.out.println("-----------+-------------+-------------+-------------+-------------+-------------+-------------+-----------+--------");
 
         for (int size : TEST_SIZES) {
@@ -172,7 +172,7 @@ public class DsBenchmark {
                     hpInsMs, hpExtMs, hpTotalMs,
                     arInsMs, arExtMs, arTotalMs,
                     formatSpeedup(arTotalMs, hpTotalMs),
-                    orderMatched ? "OK" : "LỆCH");
+                    orderMatched ? "OK" : "LECH");
         }
     }
 
@@ -181,8 +181,8 @@ public class DsBenchmark {
      */
     public static void benchmarkSimulationScaling() {
         printSectionHeader(
-                "3. ĐO KHẢ NĂNG MỞ RỘNG MÔ PHỎNG: BankSimulationEngine.run()",
-                String.format("Cấu hình: numTellers=%d, openMinute=%d, closingMinute=%d, priorityRatio=%.0f%%",
+                "3. DO KHA NANG MO RONG MO PHONG: BankSimulationEngine.run()",
+                String.format("Cau hinh: numTellers=%d, openMinute=%d, closingMinute=%d, priorityRatio=%.0f%%",
                         SIM_NUM_TELLERS, SIM_OPEN_MINUTE, SIM_CLOSING_MINUTE, SIM_PRIORITY_RATIO * 100)
         );
 
@@ -192,11 +192,11 @@ public class DsBenchmark {
         // Kiểm tra trước xem CustomerGenerator.generateDay() đã có dữ liệu chưa để thông báo một lần duy nhất
         boolean useFallbackGenerator = generator.generateDay(10, RANDOM_SEED).isEmpty();
         if (useFallbackGenerator) {
-            System.out.println("[Lưu ý] CustomerGenerator.generateDay() đang trả về rỗng -> tạm dùng bộ sinh dữ liệu nội bộ trong DsBenchmark.");
+            System.out.println("[Luu y] CustomerGenerator.generateDay() dang tra ve rong -> tam dung bo sinh du lieu noi bo trong DsBenchmark.");
         }
 
         System.out.printf("%-10s | %10s | %14s | %14s | %14s | %12s%n",
-                "n", "Số quầy", "Thời gian(ms)", "Phút kết thúc", "Chờ TB(phút)", "Đã phục vụ");
+                "n", "So quay", "Thoi gian(ms)", "Phut ket thuc", "Cho TB(phut)", "Da phuc vu");
         System.out.println("-----------+------------+----------------+----------------+----------------+-------------");
 
         for (int size : TEST_SIZES) {
@@ -231,8 +231,8 @@ public class DsBenchmark {
                 System.out.printf("%,10d | %10d | %14.3f | %,14d | %14.2f | %,12d%n",
                         size, SIM_NUM_TELLERS, avgMs, endMinute, avgWait, totalServed);
             } catch (UnsupportedOperationException ex) {
-                System.out.println("[BỎ QUA] BankSimulationEngine.run() chưa được cài đặt: " + ex.getMessage());
-                System.out.println("         Hãy hoàn thiện BankSimulationEngine.java rồi chạy lại để thu thập số liệu bài 3.");
+                System.out.println("[BO QUA] BankSimulationEngine.run() chua duoc cai dat: " + ex.getMessage());
+                System.out.println("         Hay hoan thien BankSimulationEngine.java roi chay lai de thu thap so lieu bai 3.");
                 return;
             }
         }
